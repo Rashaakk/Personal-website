@@ -414,6 +414,133 @@
     white-space: nowrap;
   }
 
+  /* Skills */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2px;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 22px 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(0,255,224,0.3);
+    background: rgba(0,255,224,0.03);
+    transform: translateX(4px);
+  }
+
+  .skill-index {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    flex-shrink: 0;
+  }
+
+  .skill-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text);
+    letter-spacing: 0.5px;
+  }
+
+  /* Projects */
+  .projects-group { margin-bottom: 56px; }
+  .projects-group:last-child { margin-bottom: 0; }
+
+  .projects-group-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent2);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.3s, transform 0.3s, background 0.3s;
+    text-decoration: none;
+  }
+
+  .project-card:hover {
+    border-color: rgba(0,255,224,0.3);
+    background: rgba(0,255,224,0.03);
+    transform: translateY(-4px);
+  }
+
+  .project-card.featured {
+    grid-column: 1 / -1;
+  }
+
+  .project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .project-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  .project-link-icon {
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: color 0.3s, transform 0.3s;
+  }
+
+  .project-card:hover .project-link-icon {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  .project-link-icon svg { width: 18px; height: 18px; }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .project-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    border: 1px solid rgba(0,255,224,0.25);
+    padding: 5px 10px;
+    border-radius: 20px;
+  }
+
   .contact-inner {
     max-width: 700px;
     margin: 0 auto;
@@ -501,8 +628,13 @@
     .terminal { display: none; }
     section { padding: 80px 24px; }
     .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
     footer { flex-direction: column; gap: 12px; padding: 24px; text-align: center; }
     .divider { margin: 0 24px; }
+  }
+
+  @media (max-width: 520px) {
+    .skills-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -514,6 +646,8 @@
   <a href="#" class="nav-logo">rasha<span>.kk</span></a>
   <div class="nav-links">
     <a href="#about">about</a>
+    <a href="#skills">skills</a>
+    <a href="#projects">projects</a>
     <a href="#education">education</a>
     <a href="#contact">contact</a>
   </div>
@@ -593,6 +727,106 @@
         <div class="stat-num">01</div>
         <div class="stat-label">dream at a time</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="skills">
+  <div class="section-label reveal">skills</div>
+  <h2 class="section-title reveal">What I work with.</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><span class="skill-index">01</span><span class="skill-name">Python</span></div>
+    <div class="skill-card reveal"><span class="skill-index">02</span><span class="skill-name">SQL</span></div>
+    <div class="skill-card reveal"><span class="skill-index">03</span><span class="skill-name">Machine Learning</span></div>
+    <div class="skill-card reveal"><span class="skill-index">04</span><span class="skill-name">Deep Learning</span></div>
+    <div class="skill-card reveal"><span class="skill-index">05</span><span class="skill-name">Statistics &amp; Probability</span></div>
+    <div class="skill-card reveal"><span class="skill-index">06</span><span class="skill-name">Pandas / NumPy</span></div>
+    <div class="skill-card reveal"><span class="skill-index">07</span><span class="skill-name">Scikit-learn</span></div>
+    <div class="skill-card reveal"><span class="skill-index">08</span><span class="skill-name">TensorFlow / PyTorch</span></div>
+    <div class="skill-card reveal"><span class="skill-index">09</span><span class="skill-name">Data Visualization</span></div>
+    <div class="skill-card reveal"><span class="skill-index">10</span><span class="skill-name">Power BI / Tableau</span></div>
+    <div class="skill-card reveal"><span class="skill-index">11</span><span class="skill-name">Git &amp; GitHub</span></div>
+    <div class="skill-card reveal"><span class="skill-index">12</span><span class="skill-name">Data Cleaning &amp; EDA</span></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="projects">
+  <div class="section-label reveal">projects</div>
+  <h2 class="section-title reveal">Things I've built.</h2>
+
+  <div class="projects-group">
+    <div class="projects-group-label reveal">// deep learning</div>
+    <div class="projects-grid">
+      <a href="https://github.com/Rashaakk" target="_blank" class="project-card featured reveal">
+        <div class="project-top">
+          <div class="project-title">Attention-Guided Neural ODE Network for Breast Tumor Segmentation in Medical Images</div>
+          <span class="project-link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+          </span>
+        </div>
+        <p class="project-desc">A continuous-depth segmentation architecture combining Neural ODEs with attention mechanisms to precisely delineate breast tumor regions in medical imaging, aimed at supporting more reliable and interpretable diagnosis.</p>
+        <div class="project-tags">
+          <span class="project-tag">Neural ODE</span>
+          <span class="project-tag">Attention Mechanisms</span>
+          <span class="project-tag">Medical Imaging</span>
+          <span class="project-tag">Image Segmentation</span>
+          <span class="project-tag">PyTorch</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="projects-group">
+    <div class="projects-group-label reveal">// machine learning</div>
+    <div class="projects-grid">
+      <a href="https://github.com/Rashaakk" target="_blank" class="project-card reveal">
+        <div class="project-top">
+          <div class="project-title">Sentiment Analysis on Product Reviews</div>
+          <span class="project-link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+          </span>
+        </div>
+        <p class="project-desc">A text classification pipeline that mines customer reviews to detect positive, negative, and neutral sentiment, helping surface product-level insights from unstructured feedback.</p>
+        <div class="project-tags">
+          <span class="project-tag">NLP</span>
+          <span class="project-tag">Text Classification</span>
+          <span class="project-tag">Scikit-learn</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/Rashaakk" target="_blank" class="project-card reveal">
+        <div class="project-top">
+          <div class="project-title">Malware Detection</div>
+          <span class="project-link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+          </span>
+        </div>
+        <p class="project-desc">A classification model trained on file and behavioral features to flag malicious software, exploring feature engineering approaches for accurate, low-latency detection.</p>
+        <div class="project-tags">
+          <span class="project-tag">Classification</span>
+          <span class="project-tag">Feature Engineering</span>
+          <span class="project-tag">Security</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/Rashaakk" target="_blank" class="project-card reveal">
+        <div class="project-top">
+          <div class="project-title">Fake News Detection</div>
+          <span class="project-link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+          </span>
+        </div>
+        <p class="project-desc">An NLP-based classifier that evaluates news article content and linguistic patterns to distinguish credible reporting from misinformation.</p>
+        <div class="project-tags">
+          <span class="project-tag">NLP</span>
+          <span class="project-tag">Text Classification</span>
+          <span class="project-tag">Misinformation Detection</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
